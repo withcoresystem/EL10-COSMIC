@@ -1,0 +1,70 @@
+# EL10.3 build dependencies / checklist
+
+Tested with RHEL 10.3 and AlmaLinux 10.3, Rust 1.97.1.
+
+## Repos
+
+- RHEL: BaseOS, AppStream, CRB (`codeready-builder-for-rhel-10-*-rpms`), EPEL 10
+- Alma/Rocky: BaseOS, AppStream, CRB (`crb`), EPEL 10
+
+## Toolchain
+
+```text
+rust, cargo, cargo-rpm-macros, just, lld
+gcc, gcc-c++, make, git, pkgconf-pkg-config
+rpm-build, rpmdevtools, dnf-plugins-core
+```
+
+Notes:
+
+- Alma 10.3 ships `rust`/`cargo` **1.97.1**; this is sufficient for COSMIC 1.12.
+- Do **not** install `rust-toolset` together with EPEL `cargo-rpm-macros`
+  (conflict). Use `rust` + `cargo` + `cargo-rpm-macros`.
+- `just` and `cargo-rpm-macros` come from EPEL.
+- `lld` comes from AppStream/CRB.
+
+## Library / pkg-config deps
+
+```text
+systemd-devel
+mesa-libgbm-devel
+libseat-devel
+libdisplay-info-devel
+libinput-devel
+wayland-devel
+libxkbcommon-devel
+libglvnd-devel
+pixman-devel
+dbus-devel
+libdav1d-devel
+flatpak-devel
+appstream-devel
+libxmlb-devel
+ostree-devel
+clang-devel
+pam-devel
+gstreamer1-devel
+gstreamer1-plugins-base-devel
+```
+
+## Package-specific
+
+| Package | Extra dependency |
+|---|---|
+| cosmic-applets | `dbus-devel` |
+| cosmic-settings | `libdav1d-devel` |
+| cosmic-store | `flatpak-devel`, `appstream-devel`, `libxmlb-devel`, `ostree-devel` |
+| cosmic-greeter | `clang-devel` (libclang/bindgen), `pam-devel` |
+| cosmic-player | `gstreamer1-devel`, `gstreamer1-plugins-base-devel` |
+
+## Optional signing / repo
+
+```text
+gnupg2, rpm-sign, createrepo_c, nginx
+```
+
+## Hardware guidance
+
+- 6 vCPU / 15 GB: works with swap, ~9 h for 32 RPMs
+- 12 vCPU / 48 GB: ~3.5–4.5 h
+- 16+ vCPU / 32–64 GB: recommended build farm node
