@@ -20,6 +20,12 @@ CapsLock/NumLock bị tắt khi IME (fcitx5, VNSnowKey) đổi keymap bàn phím
 còn lại của COSMIC 1.12.0 giữ nguyên. Chi tiết:
 [`docs/COSMIC-CAPSLOCK-KEYMAP-PATCH.md`](./docs/COSMIC-CAPSLOCK-KEYMAP-PATCH.md).
 
+![COSMIC 1.12 trên Rocky Linux 10.3](docs/images/el10-cosmic.webp)
+
+*Ảnh chụp từ laptop thật: ASUS VivoBook X421IAY (Ryzen 5 4500U, Radeon Vega,
+1920×1080) chạy Rocky Linux 10.3. COSMIC, fcitx5 + Ngó Sen và applet panel chạy
+ổn, chưa thấy lỗi; đây vẫn là bản test.*
+
 ## Chọn tình huống
 
 | Tình huống | Cài gì |
@@ -300,6 +306,7 @@ docs/
   COSMIC-CAPSLOCK-KEYMAP-PATCH.md          phân tích, probe, lý do patch
   KNOWN-ISSUES.md                          lỗi đã biết
   deps-el10.txt                            checklist package/toolchain
+  images/el10-cosmic.webp                  ảnh minh họa (Rocky 10.3 laptop)
 patches/
   cosmic-comp-capslock-keymap.patch        patch 2 hunk (GPL-3.0-only)
 scripts/

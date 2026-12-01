@@ -20,6 +20,12 @@ two-hunk patch** that fixes CapsLock/NumLock being cleared when an IME (fcitx5,
 VNSnowKey) switches the virtual-keyboard keymap. The rest of the stack follows
 upstream 1.12.0. Details: [`docs/COSMIC-CAPSLOCK-KEYMAP-PATCH.md`](./docs/COSMIC-CAPSLOCK-KEYMAP-PATCH.md).
 
+![COSMIC 1.12 on Rocky Linux 10.3](docs/images/el10-cosmic.webp)
+
+*Screenshot from a real laptop: ASUS VivoBook X421IAY (Ryzen 5 4500U, Radeon
+Vega, 1920×1080) running Rocky Linux 10.3. COSMIC, fcitx5 + Ngó Sen and the
+panel applet work; no issues found so far. This is still a test build.*
+
 ## Choose your situation
 
 | Situation | What to install |
@@ -303,6 +309,7 @@ docs/
   COSMIC-CAPSLOCK-KEYMAP-PATCH.md          analysis, probe, patch rationale
   KNOWN-ISSUES.md                          runtime/build caveats
   deps-el10.txt                            package/toolchain checklist
+  images/el10-cosmic.webp                  screenshot (Rocky 10.3 laptop)
 patches/
   cosmic-comp-capslock-keymap.patch        the two-hunk fix (GPL-3.0-only)
 scripts/
