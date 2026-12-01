@@ -2,9 +2,13 @@
 
 Community build guide for **RHEL 10.3 / AlmaLinux 10.3 / Rocky Linux 10.3**.
 
-> **Status:** community/unsupported. COSMIC is developed by System76 and is not an
-> official AlmaLinux, Rocky Linux, or Red Hat desktop. This guide shows how to build
-> RPMs locally from source; it does not redistribute COSMIC binaries.
+> **Status: personal experiment — unofficial.** This repository is a personal
+> test of COSMIC on EL10. It is **not** affiliated with, endorsed by, or supported
+> by Rocky Linux, AlmaLinux, Red Hat, System76, or the COSMIC project, and nothing
+> here is an official build or package source. Everything is provided as-is, with
+> no warranty; use at your own risk. COSMIC is developed by System76 and is not an
+> official AlmaLinux, Rocky Linux, or Red Hat desktop. This guide shows how to
+> build RPMs locally from source; it does not redistribute COSMIC binaries.
 
 ## Scope
 
