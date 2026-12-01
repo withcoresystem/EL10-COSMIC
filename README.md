@@ -1,5 +1,7 @@
 # COSMIC 1.12 on EL10.3 — unofficial install guide
 
+[English](./README.md) | [Tiếng Việt](./README.vi.md)
+
 Community installation guide for **RHEL 10.3 / AlmaLinux 10.3 / Rocky Linux
 10.3** (x86_64).
 
@@ -292,7 +294,8 @@ If you need reproducibility or want to rebuild the RPMs:
 ## 9. Repository layout
 
 ```text
-README.md                                  this install guide
+README.md                                  this install guide (English)
+README.vi.md                               hướng dẫn cài đặt (tiếng Việt)
 BUILD.md                                   build-from-source overview
 docs/
   BUILD-COSMIC-1.12-EL10.md                detailed build guide

@@ -6,7 +6,8 @@ e182a7bbc69d26414dd50b7c12ca39938cf8c2f9da5a4e5eac38ef94239b858e  ./docs/deps-el
 73c3403f37ea0002c35884d0f320f3dcc523fe6bbe1c6f02357c3f000ea2dba2  ./docs/KNOWN-ISSUES.md
 544ebeafac4785ad67326cb2b64e7297723b38a3ab87848e607e83f73660da87  ./LICENSE
 2514053c8bd573b60bc158491bb9a83a66e416f6f1974c1b7d65a45b04967c84  ./patches/cosmic-comp-capslock-keymap.patch
-0bcd3c09d33e249e52823e9d8710ae70ef9fb2513decf1c2c69812eee482704f  ./README.md
+52e823ba910bed43cfd638956bfc241fe406ed1413cef326fca7e8f0610a7d3c  ./README.md
+10bdc0ea7ee8efba3849bf0e52bb2574d3105c1030f7cff773efe229eec86f88  ./README.vi.md
 14106cd928756769953c762fe63f543bd1f7555051e6cbc5ffadc91f5449212c  ./scripts/build-cosmic-comp-patched.sh
 cef0d83f94bf8ae09337c7da1b24c962b5c531b0f732da224975d70e2cddf654  ./scripts/build-cosmic-el10.sh
 67d95a15a2b63ffc5e85c2e600b7fe32aef6044fc311b9102ede7f0ef92680c0  ./scripts/verify-provenance.sh
