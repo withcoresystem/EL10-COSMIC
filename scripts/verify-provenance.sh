@@ -1,7 +1,7 @@
 #!/bin/bash
 # SPDX-License-Identifier: MIT
 # Verify that COSMIC SRPM source tarballs match their upstream archives.
-# Usage: ./verify-provenance.sh [SRPM_DIR] [REPORT_TSV]
+# Usage: ./scripts/verify-provenance.sh [SRPM_DIR] [REPORT_TSV]
 # Requires: rpm, rpm2cpio, cpio, curl, sha256sum, tar
 set -u
 

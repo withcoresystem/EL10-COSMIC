@@ -3,6 +3,8 @@
 Tested target: **RHEL 10.3 / AlmaLinux 10.3 / Rocky Linux 10.3**, x86_64.
 This is a community guide; COSMIC is not an official EL10 desktop.
 
+> Commands below assume you are at the repository root unless noted.
+
 ## 1. Scope
 
 Builds the COSMIC 1.12.0 core RPM set:
@@ -147,8 +149,8 @@ So the code is upstream; the differences are packaging/build metadata. Run the
 included checker before trusting a package set:
 
 ```bash
-chmod +x verify-provenance.sh
-./verify-provenance.sh ~/cosmic-srpms
+chmod +x scripts/verify-provenance.sh
+./scripts/verify-provenance.sh ~/cosmic-srpms
 ```
 
 It extracts each SRPM, reads `Source0`/`Patch*`/`%global commit`, downloads the
@@ -210,7 +212,7 @@ done
 Or use the included script:
 
 ```bash
-./build-cosmic-el10.sh
+./scripts/build-cosmic-el10.sh
 ```
 
 > **Optional CapsLock/NumLock fix:** if you use fcitx5 or another IME, rebuild
@@ -335,7 +337,7 @@ bootstrap; depending on it forever is the risk.
 
 1. **Snapshot** the SRPMs and a `SHA256SUMS` file for every release; build from the
    snapshot, not from whatever COPR has today.
-2. **Verify** with `verify-provenance.sh` each time and keep the report.
+2. **Verify** with `scripts/verify-provenance.sh` each time and keep the report.
 3. **Pin** the version (`1.12.0` in this guide) and record upstream commit/tag.
 4. **Build in a disposable VM**; do not put signing keys or secrets on the builder.
 5. **Sign offline** after testing.

@@ -2,12 +2,12 @@
 # SPDX-License-Identifier: MIT
 # Build a patched cosmic-comp binary from a source SRPM.
 # Usage:
-#   ./build-cosmic-comp-patched.sh /path/to/cosmic-comp-*.src.rpm
+#   ./scripts/build-cosmic-comp-patched.sh /path/to/cosmic-comp-*.src.rpm
 #
-# For a distributable RPM, see BUILD-COSMIC-COMP-CAPSLOCK-PATCH.md section 4.
+# For a distributable RPM, see docs/BUILD-COSMIC-COMP-CAPSLOCK-PATCH.md section 4.
 set -euo pipefail
 
-PATCH="${PATCH:-$(cd "$(dirname "$0")" && pwd)/cosmic-comp-capslock-keymap.patch}"
+PATCH="${PATCH:-$(cd "$(dirname "$0")" && pwd)/../patches/cosmic-comp-capslock-keymap.patch}"
 SRPM="${1:-}"
 
 if [ -z "$SRPM" ] || [ ! -f "$SRPM" ]; then

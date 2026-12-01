@@ -9,7 +9,7 @@ fcitx5 + VNSnowKey); not merged upstream.
 > **Build instructions:** see
 > [`BUILD-COSMIC-COMP-CAPSLOCK-PATCH.md`](./BUILD-COSMIC-COMP-CAPSLOCK-PATCH.md).
 > The patch file is
-> [`cosmic-comp-capslock-keymap.patch`](./cosmic-comp-capslock-keymap.patch).
+> [`cosmic-comp-capslock-keymap.patch`](../patches/cosmic-comp-capslock-keymap.patch).
 
 ## Summary
 
@@ -306,15 +306,15 @@ cross-referencing `cosmic-epoch#3966`, instead of filing a new issue.
 
 A build-and-test walkthrough is in
 [`BUILD-COSMIC-COMP-CAPSLOCK-PATCH.md`](./BUILD-COSMIC-COMP-CAPSLOCK-PATCH.md).
-Quick build (needs `wayland-devel`, `libxkbcommon-devel`, `linux/uinput.h`; the
-protocol XML is included here):
+Quick build from the repository root (needs `wayland-devel`,
+`libxkbcommon-devel`, `linux/uinput.h`; the protocol XML is in `tools/`):
 
 ```bash
-wayland-scanner client-header ./virtual-keyboard-unstable-v1.xml \
+wayland-scanner client-header tools/virtual-keyboard-unstable-v1.xml \
   virtual-keyboard-unstable-v1-client-protocol.h
-wayland-scanner private-code ./virtual-keyboard-unstable-v1.xml \
+wayland-scanner private-code tools/virtual-keyboard-unstable-v1.xml \
   virtual-keyboard-unstable-v1-client-protocol.c
-gcc -O2 -D_GNU_SOURCE -I. cosmic-capslock-probe.c \
+gcc -O2 -D_GNU_SOURCE -I. tools/cosmic-capslock-probe.c \
   virtual-keyboard-unstable-v1-client-protocol.c \
   -lwayland-client -lxkbcommon -o caps_probe
 ```
@@ -328,7 +328,7 @@ WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-wayland-1}" ./caps_probe
 
 The probe creates a temporary `uinput` keyboard, so it does not grab the
 physical keyboard. It does send a Shift tap; run it in a scratch window.
-A NumLock variant is in [`cosmic-numlock-probe.c`](./cosmic-numlock-probe.c).
+A NumLock variant is in [`cosmic-numlock-probe.c`](../tools/cosmic-numlock-probe.c).
 
 ## Limitations
 

@@ -54,9 +54,11 @@ Add swap, or use 32+ GB RAM.
   IME that uses the virtual keyboard, CapsLock only affects the first character
   and may not turn off. This is a `cosmic-comp` keymap-switch bug, not an IME
   bug. Root cause, probe, patch, and build steps:
-  `COSMIC-CAPSLOCK-KEYMAP-PATCH.md`,
-  `BUILD-COSMIC-COMP-CAPSLOCK-PATCH.md`.
-- CI/EL10 does not ship fcitx5 by default; build it separately.
+  [`COSMIC-CAPSLOCK-KEYMAP-PATCH.md`](./COSMIC-CAPSLOCK-KEYMAP-PATCH.md),
+  [`BUILD-COSMIC-COMP-CAPSLOCK-PATCH.md`](./BUILD-COSMIC-COMP-CAPSLOCK-PATCH.md).
+  The test RPM repository's `cosmic-comp-1.12.0-2.el10` already includes the
+  patch; a source build must apply it.
+- The build guide does not package fcitx5; the test RPM repository does.
 - COSMIC native iced apps may not handle IME. `cosmic-term` does not accept
   Vietnamese input; use a GTK/Qt app (Firefox, editor) to test fcitx5.
 - fcitx5 works with COSMIC text-input-v3/input-method-v2 once configured.
@@ -81,7 +83,7 @@ disable/stop the other and verify the alias.
   (`cosmic-config-fedora`), 1 is a meta package (`cosmic-epoch`). Five packages
   carry six patches (packaging, sound theme, system libheif, pop-launcher env var);
   see the provenance section in the build guide.
-- Run `verify-provenance.sh ~/cosmic-srpms` to reproduce the check.
+- Run `scripts/verify-provenance.sh ~/cosmic-srpms` to reproduce the check.
 - Vendor bundles are generally complete, but if a build reports a missing crate,
   regenerate with `cargo vendor` from the upstream source; also clean stale
   `~/rpmbuild/BUILD` state first.

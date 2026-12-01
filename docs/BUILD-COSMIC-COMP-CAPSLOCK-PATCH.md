@@ -1,5 +1,12 @@
 # Build a patched `cosmic-comp` (CapsLock/NumLock fix)
 
+> Commands below assume you are at the repository root unless noted. Set
+> `REPO` to your checkout once:
+>
+> ```bash
+> REPO=/path/to/EL10-COSMIC
+> ```
+
 This is the build companion to
 [`COSMIC-CAPSLOCK-KEYMAP-PATCH.md`](./COSMIC-CAPSLOCK-KEYMAP-PATCH.md).
 It explains how to apply the patch to the real distro source and produce a
@@ -12,8 +19,8 @@ Tested with **cosmic-comp 1.12.0** on:
 
 The same bug exists in 1.11.0; the patch may apply with small context changes.
 
-> **Source of truth:** the patch is `cosmic-comp-capslock-keymap.patch` in this
-> folder. It changes two files:
+> **Source of truth:** the patch is
+> [`patches/cosmic-comp-capslock-keymap.patch`](../patches/cosmic-comp-capslock-keymap.patch). It changes two files:
 > `src/input/mod.rs` and `src/wayland/handlers/virtual_keyboard.rs`.
 
 ## 1. Get a source tree
@@ -70,8 +77,8 @@ sudo dnf install -y cargo rust gcc-c++ pkgconf-pkg-config
 ## 2. Apply the patch
 
 ```bash
-# run from the directory that contains this file, or use the full path
-PATCH=./cosmic-comp-capslock-keymap.patch
+# you are inside ~/rpmbuild/BUILD/... here
+PATCH="$REPO/patches/cosmic-comp-capslock-keymap.patch"
 patch -p1 --dry-run < "$PATCH" && patch -p1 < "$PATCH"
 ```
 
@@ -101,7 +108,7 @@ The exact code is in the patch file and in the analysis document.
 Run the helper (it extracts the SRPM, applies the patch, and builds):
 
 ```bash
-./build-cosmic-comp-patched.sh ~/cosmic-patch-src/cosmic-comp-*.src.rpm
+"$REPO/scripts/build-cosmic-comp-patched.sh" ~/cosmic-patch-src/cosmic-comp-*.src.rpm
 ```
 
 Or do it by hand:
@@ -144,7 +151,7 @@ Keep the patched source tree, but let `%prep` apply the patch to a clean tree:
 1. Copy the patch into `~/rpmbuild/SOURCES/`:
 
    ```bash
-   cp ./cosmic-comp-capslock-keymap.patch ~/rpmbuild/SOURCES/
+   cp "$REPO/patches/cosmic-comp-capslock-keymap.patch" ~/rpmbuild/SOURCES/
    ```
 
 2. Edit `~/rpmbuild/SPECS/cosmic-comp.spec`:
@@ -202,15 +209,16 @@ sudo reboot
 
 ### Automated probe
 
-Build the probe (protocol XML is included in this folder, MIT licensed):
+Build the probe (protocol XML is in `tools/`, MIT licensed):
 
 ```bash
-wayland-scanner client-header ./virtual-keyboard-unstable-v1.xml \
+cd "$REPO"
+wayland-scanner client-header tools/virtual-keyboard-unstable-v1.xml \
   virtual-keyboard-unstable-v1-client-protocol.h
-wayland-scanner private-code ./virtual-keyboard-unstable-v1.xml \
+wayland-scanner private-code tools/virtual-keyboard-unstable-v1.xml \
   virtual-keyboard-unstable-v1-client-protocol.c
 
-gcc -O2 -D_GNU_SOURCE -I. cosmic-capslock-probe.c \
+gcc -O2 -D_GNU_SOURCE -I. tools/cosmic-capslock-probe.c \
   virtual-keyboard-unstable-v1-client-protocol.c \
   -lwayland-client -lxkbcommon -o caps_probe
 ```
@@ -241,7 +249,8 @@ For NumLock (no physical numpad needed), build and run `cosmic-numlock-probe.c`
 the same way:
 
 ```bash
-gcc -O2 -D_GNU_SOURCE -I. cosmic-numlock-probe.c \
+cd "$REPO"
+gcc -O2 -D_GNU_SOURCE -I. tools/cosmic-numlock-probe.c \
   virtual-keyboard-unstable-v1-client-protocol.c \
   -lwayland-client -lxkbcommon -o numlock_probe
 XDG_RUNTIME_DIR=/run/user/$(id -u) \
@@ -307,7 +316,7 @@ lowercase. NumLock uses the same locked-mask path.
   reproducible.
 - Record the inputs/outputs:
   ```bash
-  sha256sum cosmic-comp-capslock-keymap.patch target/release/cosmic-comp
+  sha256sum "$REPO/patches/cosmic-comp-capslock-keymap.patch" target/release/cosmic-comp
   rpm -q --qf '%{NEVRA}\n' cosmic-comp
   ```
 - If you publish a repo, sign the RPM/metadata as in
